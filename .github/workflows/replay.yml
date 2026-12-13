@@ -1,0 +1,42 @@
+name: Verify ReproRun
+on:
+  workflow_dispatch:
+    inputs:
+      cloud:
+        description: Run synthetic benchmark on Sandcovery and BoxLite (uses credits)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --test test/engine.test.js
+          python -m pip install -r requirements.txt
+          mkdir run-output
+          python reviewer.py files > run-output/session.json
+          python replay_cloud.py > run-output/local.json
+      - if: inputs.cloud
+        run: python -m pip install boxlite
+      - if: inputs.cloud
+        env:
+          SANDCOVERY_API_KEY: ${{ secrets.SANDCOVERY_API_KEY }}
+          BOXLITE_API_KEY: ${{ secrets.BOXLITE_API_KEY }}
+        run: python replay_cloud.py --sandcovery --boxlite > run-output/cloud.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-benchmark
+          path: run-output

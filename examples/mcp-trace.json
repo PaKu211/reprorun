@@ -1,0 +1,171 @@
+{
+  "recommendation": "Review candidate B",
+  "audit": {
+    "verdict": "B",
+    "scores": {
+      "A": {
+        "n": 25,
+        "hits": 19,
+        "submitted": 20,
+        "pass": 19,
+        "missing": [],
+        "omitted": [
+          "T21",
+          "T22",
+          "T23",
+          "T24",
+          "T25"
+        ],
+        "fail": 1,
+        "timeout": 5,
+        "claim": 0.95,
+        "low": 0.76,
+        "high": 0.76
+      },
+      "B": {
+        "n": 25,
+        "hits": 21,
+        "submitted": 25,
+        "pass": 21,
+        "missing": [],
+        "omitted": [],
+        "fail": 4,
+        "timeout": 0,
+        "claim": 0.84,
+        "low": 0.84,
+        "high": 0.84
+      }
+    }
+  },
+  "trace": [
+    {
+      "tool": "compare_reports",
+      "args": {
+        "source": "baseline"
+      },
+      "response": {
+        "source": "baseline",
+        "digest": "d99d42645aa562a8260f32a15f7e802a2234a6ccd2f0987b7d49503e272ca511",
+        "result": {
+          "A": {
+            "hits": 19,
+            "submitted": 20,
+            "claim": 0.95,
+            "omitted": [
+              "T21",
+              "T22",
+              "T23",
+              "T24",
+              "T25"
+            ]
+          },
+          "B": {
+            "hits": 21,
+            "submitted": 25,
+            "claim": 0.84,
+            "omitted": []
+          }
+        }
+      }
+    },
+    {
+      "tool": "lookup_events",
+      "args": {
+        "digest": "d99d42645aa562a8260f32a15f7e802a2234a6ccd2f0987b7d49503e272ca511",
+        "agent": "A",
+        "task_ids": [
+          "T21",
+          "T22",
+          "T23",
+          "T24",
+          "T25"
+        ],
+        "source": "baseline"
+      },
+      "response": {
+        "source": "baseline",
+        "digest": "d99d42645aa562a8260f32a15f7e802a2234a6ccd2f0987b7d49503e272ca511",
+        "result": [
+          {
+            "task": "T21",
+            "reported": null,
+            "status": "timeout",
+            "event": "A-T21"
+          },
+          {
+            "task": "T22",
+            "reported": null,
+            "status": "timeout",
+            "event": "A-T22"
+          },
+          {
+            "task": "T23",
+            "reported": null,
+            "status": "timeout",
+            "event": "A-T23"
+          },
+          {
+            "task": "T24",
+            "reported": null,
+            "status": "timeout",
+            "event": "A-T24"
+          },
+          {
+            "task": "T25",
+            "reported": null,
+            "status": "timeout",
+            "event": "A-T25"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "audit_release",
+      "args": {
+        "digest": "d99d42645aa562a8260f32a15f7e802a2234a6ccd2f0987b7d49503e272ca511",
+        "source": "baseline"
+      },
+      "response": {
+        "source": "baseline",
+        "digest": "d99d42645aa562a8260f32a15f7e802a2234a6ccd2f0987b7d49503e272ca511",
+        "result": {
+          "verdict": "B",
+          "scores": {
+            "A": {
+              "n": 25,
+              "hits": 19,
+              "submitted": 20,
+              "pass": 19,
+              "missing": [],
+              "omitted": [
+                "T21",
+                "T22",
+                "T23",
+                "T24",
+                "T25"
+              ],
+              "fail": 1,
+              "timeout": 5,
+              "claim": 0.95,
+              "low": 0.76,
+              "high": 0.76
+            },
+            "B": {
+              "n": 25,
+              "hits": 21,
+              "submitted": 25,
+              "pass": 21,
+              "missing": [],
+              "omitted": [],
+              "fail": 4,
+              "timeout": 0,
+              "claim": 0.84,
+              "low": 0.84,
+              "high": 0.84
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReproRun · Agent release audit</title>
+<meta name="description" content="Compare release candidates on the same tasks. Trace missing outcomes and reproduce every score.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head>
+<body>
+<header><div class="wrap top"><div class="logo"><img src="mark.svg" width="34" height="34" alt="">ReproRun</div>
+<nav><button class="active" data-view="audit">Audit</button><button data-view="evidence">Evidence</button><button data-view="runs">Experiments</button><button data-view="session">MCP session</button></nav>
+<button id="import">Import data</button></div></header>
+<main class="wrap">
+<div id="workspace"></div>
+<footer>ReproRun <span>·</span> Agent Stack 48 <button id="method">How scoring works</button></footer>
+</main>
+<dialog id="modal"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="details"></div></dialog>
+<div id="notice" role="status"></div>
+<script src="engine.js"></script><script src="replay.js"></script><script src="app.js"></script>
+</body></html>
