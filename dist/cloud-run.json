@@ -1,0 +1,786 @@
+{
+  "finished_utc": "2026-12-13T06:05:10.326479+00:00",
+  "runner": "Sandcovery",
+  "verifier": "BoxLite",
+  "program_sha256": "03731f15d4649d0a6690e9356dac728b62dcd0782797eaf4bfcc28c2749270dc",
+  "simulated_fault": false,
+  "mismatches": {
+    "A": [
+      "Q05",
+      "Q14"
+    ],
+    "B": [
+      "Q05",
+      "Q09"
+    ]
+  },
+  "verification": "MATCH",
+  "benchmark": {
+    "manifest": {
+      "dataset": "routing-v1",
+      "grader": "exact-category-v1",
+      "tasks": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24",
+        "Q25"
+      ],
+      "seconds": 30,
+      "attempts": 1
+    },
+    "events": [
+      {
+        "agent": "A",
+        "task_id": "Q01",
+        "status": "pass",
+        "event_id": "sandcovery-AQ01"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q01",
+        "status": "pass",
+        "event_id": "sandcovery-BQ01"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q02",
+        "status": "pass",
+        "event_id": "sandcovery-AQ02"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q02",
+        "status": "pass",
+        "event_id": "sandcovery-BQ02"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q03",
+        "status": "pass",
+        "event_id": "sandcovery-AQ03"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q03",
+        "status": "pass",
+        "event_id": "sandcovery-BQ03"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q04",
+        "status": "pass",
+        "event_id": "sandcovery-AQ04"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q04",
+        "status": "pass",
+        "event_id": "sandcovery-BQ04"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q05",
+        "status": "fail",
+        "event_id": "sandcovery-AQ05"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q05",
+        "status": "fail",
+        "event_id": "sandcovery-BQ05"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q06",
+        "status": "pass",
+        "event_id": "sandcovery-AQ06"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q06",
+        "status": "pass",
+        "event_id": "sandcovery-BQ06"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q07",
+        "status": "pass",
+        "event_id": "sandcovery-AQ07"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q07",
+        "status": "pass",
+        "event_id": "sandcovery-BQ07"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q08",
+        "status": "pass",
+        "event_id": "sandcovery-AQ08"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q08",
+        "status": "pass",
+        "event_id": "sandcovery-BQ08"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q09",
+        "status": "pass",
+        "event_id": "sandcovery-AQ09"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q09",
+        "status": "fail",
+        "event_id": "sandcovery-BQ09"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q10",
+        "status": "pass",
+        "event_id": "sandcovery-AQ10"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q10",
+        "status": "pass",
+        "event_id": "sandcovery-BQ10"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q11",
+        "status": "pass",
+        "event_id": "sandcovery-AQ11"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q11",
+        "status": "pass",
+        "event_id": "sandcovery-BQ11"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q12",
+        "status": "pass",
+        "event_id": "sandcovery-AQ12"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q12",
+        "status": "pass",
+        "event_id": "sandcovery-BQ12"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q13",
+        "status": "pass",
+        "event_id": "sandcovery-AQ13"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q13",
+        "status": "pass",
+        "event_id": "sandcovery-BQ13"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q14",
+        "status": "fail",
+        "event_id": "sandcovery-AQ14"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q14",
+        "status": "pass",
+        "event_id": "sandcovery-BQ14"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q15",
+        "status": "pass",
+        "event_id": "sandcovery-AQ15"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q15",
+        "status": "pass",
+        "event_id": "sandcovery-BQ15"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q16",
+        "status": "pass",
+        "event_id": "sandcovery-AQ16"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q16",
+        "status": "pass",
+        "event_id": "sandcovery-BQ16"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q17",
+        "status": "pass",
+        "event_id": "sandcovery-AQ17"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q17",
+        "status": "pass",
+        "event_id": "sandcovery-BQ17"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q18",
+        "status": "pass",
+        "event_id": "sandcovery-AQ18"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q18",
+        "status": "pass",
+        "event_id": "sandcovery-BQ18"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q19",
+        "status": "pass",
+        "event_id": "sandcovery-AQ19"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q19",
+        "status": "pass",
+        "event_id": "sandcovery-BQ19"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q20",
+        "status": "pass",
+        "event_id": "sandcovery-AQ20"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q20",
+        "status": "pass",
+        "event_id": "sandcovery-BQ20"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q21",
+        "status": "pass",
+        "event_id": "sandcovery-AQ21"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q21",
+        "status": "pass",
+        "event_id": "sandcovery-BQ21"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q22",
+        "status": "pass",
+        "event_id": "sandcovery-AQ22"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q22",
+        "status": "pass",
+        "event_id": "sandcovery-BQ22"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q23",
+        "status": "pass",
+        "event_id": "sandcovery-AQ23"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q23",
+        "status": "pass",
+        "event_id": "sandcovery-BQ23"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q24",
+        "status": "pass",
+        "event_id": "sandcovery-AQ24"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q24",
+        "status": "pass",
+        "event_id": "sandcovery-BQ24"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q25",
+        "status": "pass",
+        "event_id": "sandcovery-AQ25"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q25",
+        "status": "pass",
+        "event_id": "sandcovery-BQ25"
+      }
+    ],
+    "predictions": [
+      {
+        "task_id": "Q01",
+        "text": "charged twice for delivery",
+        "gold": "Billing",
+        "A": "Billing",
+        "B": "Billing"
+      },
+      {
+        "task_id": "Q02",
+        "text": "wrong tax on invoice",
+        "gold": "Billing",
+        "A": "Billing",
+        "B": "Billing"
+      },
+      {
+        "task_id": "Q03",
+        "text": "payment failed",
+        "gold": "Billing",
+        "A": "Billing",
+        "B": "Billing"
+      },
+      {
+        "task_id": "Q04",
+        "text": "duplicate subscription",
+        "gold": "Billing",
+        "A": "Billing",
+        "B": "Billing"
+      },
+      {
+        "task_id": "Q05",
+        "text": "refund after shipping delay",
+        "gold": "Billing",
+        "A": "Shipping",
+        "B": "Shipping"
+      },
+      {
+        "task_id": "Q06",
+        "text": "wrong card",
+        "gold": "Billing",
+        "A": "Billing",
+        "B": "Billing"
+      },
+      {
+        "task_id": "Q07",
+        "text": "cancel order and refund",
+        "gold": "Billing",
+        "A": "Billing",
+        "B": "Billing"
+      },
+      {
+        "task_id": "Q08",
+        "text": "change my payment details",
+        "gold": "Billing",
+        "A": "Billing",
+        "B": "Billing"
+      },
+      {
+        "task_id": "Q09",
+        "text": "receipt for my order",
+        "gold": "Billing",
+        "A": "Billing",
+        "B": "Shipping"
+      },
+      {
+        "task_id": "Q10",
+        "text": "cannot login",
+        "gold": "Access",
+        "A": "Access",
+        "B": "Access"
+      },
+      {
+        "task_id": "Q11",
+        "text": "reset authentication",
+        "gold": "Access",
+        "A": "Access",
+        "B": "Access"
+      },
+      {
+        "task_id": "Q12",
+        "text": "lost verification code",
+        "gold": "Access",
+        "A": "Access",
+        "B": "Access"
+      },
+      {
+        "task_id": "Q13",
+        "text": "account locked after payment",
+        "gold": "Access",
+        "A": "Access",
+        "B": "Access"
+      },
+      {
+        "task_id": "Q14",
+        "text": "change email",
+        "gold": "Access",
+        "A": "Billing",
+        "B": "Access"
+      },
+      {
+        "task_id": "Q15",
+        "text": "access problem",
+        "gold": "Access",
+        "A": "Access",
+        "B": "Access"
+      },
+      {
+        "task_id": "Q16",
+        "text": "forgot my password",
+        "gold": "Access",
+        "A": "Access",
+        "B": "Access"
+      },
+      {
+        "task_id": "Q17",
+        "text": "sign in failed",
+        "gold": "Access",
+        "A": "Access",
+        "B": "Access"
+      },
+      {
+        "task_id": "Q18",
+        "text": "track my order",
+        "gold": "Shipping",
+        "A": "Shipping",
+        "B": "Shipping"
+      },
+      {
+        "task_id": "Q19",
+        "text": "box damaged",
+        "gold": "Shipping",
+        "A": "Shipping",
+        "B": "Shipping"
+      },
+      {
+        "task_id": "Q20",
+        "text": "courier delay",
+        "gold": "Shipping",
+        "A": "Shipping",
+        "B": "Shipping"
+      },
+      {
+        "task_id": "Q21",
+        "text": "parcel missing",
+        "gold": "Shipping",
+        "A": "Shipping",
+        "B": "Shipping"
+      },
+      {
+        "task_id": "Q22",
+        "text": "shipping address incorrect",
+        "gold": "Shipping",
+        "A": "Shipping",
+        "B": "Shipping"
+      },
+      {
+        "task_id": "Q23",
+        "text": "delivery to wrong address",
+        "gold": "Shipping",
+        "A": "Shipping",
+        "B": "Shipping"
+      },
+      {
+        "task_id": "Q24",
+        "text": "late package",
+        "gold": "Shipping",
+        "A": "Shipping",
+        "B": "Shipping"
+      },
+      {
+        "task_id": "Q25",
+        "text": "lost order",
+        "gold": "Shipping",
+        "A": "Shipping",
+        "B": "Shipping"
+      }
+    ],
+    "summary": [
+      {
+        "agent": "A",
+        "task_id": "Q01",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q01",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q02",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q02",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q03",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q03",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q04",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q04",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q05",
+        "status": "fail"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q05",
+        "status": "fail"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q06",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q06",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q07",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q07",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q08",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q08",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q09",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q09",
+        "status": "fail"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q10",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q10",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q11",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q11",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q12",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q12",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q13",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q13",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q14",
+        "status": "fail"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q14",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q15",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q15",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q16",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q16",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q17",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q17",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q18",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q18",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q19",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q19",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q20",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q20",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q21",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q21",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q22",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q22",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q23",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q23",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q24",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q24",
+        "status": "pass"
+      },
+      {
+        "agent": "A",
+        "task_id": "Q25",
+        "status": "pass"
+      },
+      {
+        "agent": "B",
+        "task_id": "Q25",
+        "status": "pass"
+      }
+    ]
+  },
+  "cleanup": "Both sandbox DELETE calls returned success",
+  "verifier_sha256": "8d6138003a9462580968f13af92af6d1acd2934fbe818eaabd3a946180f57d2c"
+}

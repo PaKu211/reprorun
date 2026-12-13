@@ -24,6 +24,7 @@ From the repository root with Python 3.12 and Node 22+:
 In another terminal:
 
     node --test test/engine.test.js
+    python -m unittest discover -s test
     node cli.js files
     python replay_cloud.py
     python replay_cloud.py --inject-disagreement   # expected HOLD, exit 2
@@ -63,12 +64,11 @@ Both agents must use the same declared policy. The system trusts the operator's 
 
 dist/replay.js trains a nearest-example word overlap classifier and multinomial Naive Bayes on 21 short examples. verify.py independently grades predictions against supplied labels. replay_cloud.py compares per-task failures and refuses disagreement. It tests the built-in routing benchmark, never fills missing historical events. The output contains the run, program hash, runner, verifier, and fault flag.
 
-Cloud adapters are optional and require your own credentials. The local test path and MCP transport have been exercised. Cloud execution requires a separate run. Set SANDCOVERY_API_KEY and BOXLITE_API_KEY in the process environment, never in dist/ or tracked files. Check provider billing and capacity before running.
+Cloud adapters are optional and require your own credentials. On 13 December 2026, Sandcovery ran both classifiers in Python. The local JavaScript implementation matched all 50 predictions. BoxLite independently graded those predictions and reported the same failed tasks. Both deletion requests succeeded. [Inspect the recorded run](dist/cloud-run.json) or open Experiments and select Check 50 predictions. This is a recorded observation, not a signed provider attestation. Set SANDCOVERY_API_KEY and BOXLITE_API_KEY in the process environment, never in dist/ or tracked files. Check provider billing and capacity before running.
 
-    python -m pip install boxlite
     python replay_cloud.py --sandcovery --boxlite
 
-Either flag works alone. Sandcovery runs the fixed bundled Node benchmark with a 180-second TTL and requests cleanup. BoxLite Cloud receives only the bundled synthetic predictions and reference labels after a local consistency check, runs the Python verifier, then requests removal. On network errors check both dashboards for orphaned resources. No customer data is accepted by this runner.
+Either flag works alone. Sandcovery runs the fixed Python benchmark in routing.py with a 300-second TTL and requests cleanup. BoxLite Cloud receives only the bundled synthetic predictions and reference labels after a local consistency check, runs the Python verifier, then requests removal. On network errors check both dashboards for orphaned resources. No customer data is accepted by this runner.
 
 [Wellknown API](https://wellknown.network/docs/api) · [Sandcovery quickstart](https://www.sandcovery.com/docs/quickstart) · [BoxLite quickstart](https://docs.boxlite.ai/cloud/quickstart)
 

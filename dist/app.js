@@ -61,7 +61,11 @@ function experiments(){
  return title('Experiments','Keep fresh results separate from historical evidence.')+`<div class="run">
  <section class="panel mainpanel"><span class="tag blue">Historical · Synthetic</span><h2>Support resolution</h2><p>Audit 25 assigned tasks with five omitted timeouts. Remove the logs and see why the recommendation changes.</p><button data-act="reset">Open historical audit</button></section>
  <section class="panel mainpanel"><span class="tag good">Local ML · Synthetic</span><h2>Ticket routing</h2><p>Train a nearest-example classifier and a multinomial Naive Bayes model. Score their predictions for billing, access and shipping.</p><button data-act="replay" class="primary">Run experiment</button></section></div>
- <section class="panel mainpanel gap"><h2>Discover candidates</h2><p>Search Wellknown for providers to evaluate next. Registry listings are separate from benchmark evidence. Only the search phrase leaves your browser.</p><form id="find"><label for="q">Search phrase</label><input id="q" value="customer support" maxlength="90" required><button>Search Wellknown</button></form><div id="results" class="word" aria-live="polite"></div></section>`
+ <section class="panel mainpanel gap"><div class="row"><h2>Cloud verification</h2><span class="tag blue">Recorded run</span></div>
+<p>Sandcovery ran the Python classifiers. BoxLite independently scored their predictions. Check both against a fresh JavaScript run on this device.</p>
+<div class="actions gap"><button id="cloudCheck" class="primary">Check 50 predictions</button><a href="cloud-run.json" download>Download run JSON</a></div>
+<div id="checkResult" role="status" class="word"></div></section>
+<section class="panel mainpanel gap"><h2>Discover candidates</h2><p>Search Wellknown for providers to evaluate next. Registry listings are separate from benchmark evidence. Only the search phrase leaves your browser.</p><form id="find"><label for="q">Search phrase</label><input id="q" value="customer support" maxlength="90" required><button>Search Wellknown</button></form><div id="results" class="word" aria-live="polite"></div></section>`
 }
 function render(){
  main.innerHTML=view==='audit'?panel():view==='evidence'?evidence():view==='session'?sessionPage():experiments()
@@ -69,6 +73,7 @@ function render(){
  if(view==='session')readSession()
  if($('#scenario'))$('#scenario').onchange=e=>load(e.target.value)
  if($('#find'))$('#find').onsubmit=search
+ if($('#cloudCheck'))$('#cloudCheck').onclick=validateCloud
 }
 async function search(e){
  e.preventDefault()
@@ -157,4 +162,16 @@ async function readSession(){
    msg.textContent=ok?'3/3 responses reproduced · Input SHA-256 '+hash:'Mismatch detected. Hold for review.'
   }
  }catch{box.textContent='Session file unavailable. Serve this folder over HTTP or open the trace in the repository.'}
+}
+async function validateCloud(){
+ const el=$('#checkResult')
+ el.textContent='Checking the recorded run…'
+ try{
+  const record=await (await fetch('cloud-run.json')).json()
+  if(!checkProof(record,replay())){
+   el.textContent='Hold for review. The local and recorded results disagree.'
+   return
+  }
+  el.innerHTML='<h3 class="gap">50/50 predictions match</h3><p>Both graders found the same errors. A missed Q05 and Q14. B missed Q05 and Q09.</p><p class="small">Recorded '+esc(record.finished_utc.slice(0,19).replace('T',' '))+' UTC · Synthetic tickets · No cloud call was made during this check.</p>'
+ }catch{el.textContent='Verification unavailable. Check the recorded file before drawing a conclusion.'}
 }

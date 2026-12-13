@@ -60,3 +60,14 @@ test('no winner with even one unlogged event',()=>{
  const a=R.sample();a.events.shift()
  assert.equal(R.run(a).verdict,'INCOMPLETE')
 })
+test('reproduce recorded Sandcovery and BoxLite results',()=>{
+ const replay=require('../dist/replay'),proof=structuredClone(require('../dist/cloud-run.json'))
+ assert.equal(replay.checkProof(proof,replay()),true)
+ proof.benchmark.predictions[0].A='invalid'
+ assert.equal(replay.checkProof(proof,replay()),false)
+})
+test('reject disagreement in verifier results',()=>{
+ const replay=require('../dist/replay'),proof=structuredClone(require('../dist/cloud-run.json'))
+ proof.mismatches.B.pop()
+ assert.equal(replay.checkProof(proof,replay()),false)
+})

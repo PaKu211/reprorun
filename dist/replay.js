@@ -1,5 +1,5 @@
 // Two local classifiers trained on the same disjoint support examples.
-function replay(){
+function replay(dataOnly=false){
  const train={
  Billing:'refund a payment | card charged twice | wrong invoice total | cancel my subscription | incorrect tax on bill | duplicate payment receipt | change card details',
  Access:'login problem | reset my password | email verification code | lost phone account access | authentication failed | cannot sign in | locked account',
@@ -10,6 +10,7 @@ function replay(){
  Access:['cannot login','reset authentication','lost verification code','account locked after payment','change email','access problem','forgot my password','sign in failed'],
  Shipping:['track my order','box damaged','courier delay','parcel missing','shipping address incorrect','delivery to wrong address','late package','lost order']
  }
+ if(dataOnly)return {train,tests}
  const tokens=s=>s.toLowerCase().match(/[a-z]+/g).filter(t=>!['a','my','on','in'].includes(t))
  const labels=Object.keys(train),examples=labels.flatMap(label=>train[label].split(' | ').map(s=>({label,words:tokens(s)})))
  const dict=new Set(examples.flatMap(x=>x.words))
@@ -36,3 +37,14 @@ function replay(){
  return {manifest,events,summary,predictions}
 }
 if(typeof module!=='undefined')module.exports=replay
+
+// Compare the archived cloud run with freshly computed local predictions.
+function checkProof(proof,local){
+ const same=(left,right)=>JSON.stringify(left)===JSON.stringify(right)
+ if(proof.runner!=='Sandcovery'||proof.verifier!=='BoxLite'||proof.verification!=='MATCH'||proof.simulated_fault!==false)return false
+ const remote=proof.benchmark
+ if(!same(remote.predictions,local.predictions)||!same(remote.manifest,local.manifest)||!same(remote.summary,local.summary))return false
+ if(remote.events.length!==local.events.length||remote.events.some((r,i)=>['task_id','agent','status'].some(k=>r[k]!==local.events[i][k])))return false
+ return ['A','B'].every(a=>same(proof.mismatches[a],local.predictions.filter(r=>r[a]!==r.gold).map(r=>r.task_id)))
+}
+if(typeof module!=='undefined')module.exports.checkProof=checkProof
